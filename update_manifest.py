@@ -61,18 +61,52 @@ FORBIDDEN_FIELDS = {"key", "iv", "wrapped_iv", "native_key", "native_iv", "nativ
 FORBIDDEN_PATTERNS = ("AIza", "firebaseremoteconfig", "?key=", "ghp_", "github_pat_")
 SENSITIVE_FIELDS = FORBIDDEN_FIELDS | {"codec", "getdata_token"}
 
-# Frozen public contract: nothing outside these names is ever published.
-ROOT_FIELDS = {"schema_version", "generated_at", "ttl_seconds", "app_update", "voltra_sources",
-               "alternative_overrides", "stream_rules"}
-APP_UPDATE_TYPES = {"version_code": int, "version_name": str, "min_version_code": int, "force": bool,
-                    "apk_url": str, "apk_sha256": str, "changelog": (str, list)}
-ITEM_FIELDS = {
-    "voltra_sources": {"id", "name", "origin", "api_url", "enabled", "healthy", "headers", "referer",
-                       "display_order", "event_count", "reason"},
-    "alternative_overrides": {"id", "name", "enabled", "healthy", "api_url", "base_url", "startup_urls",
-                              "backup_apis", "event_count", "reason"},
+# Frozen public contract: nothing outside these names and value types is ever published.
+def _is_int(value):
+    return isinstance(value, int) and not isinstance(value, bool)  # bool is a subclass of int
+
+
+def _is_str(value):
+    return isinstance(value, str)
+
+
+def _is_bool(value):
+    return isinstance(value, bool)
+
+
+def _is_str_list(value):
+    return isinstance(value, list) and all(map(_is_str, value))
+
+
+def _is_str_dict(value):
+    return isinstance(value, dict) and _is_str_list(list(value)) and _is_str_list(list(value.values()))
+
+
+def _is_utc_time(value):
+    try:
+        datetime.strptime(value, "%Y-%m-%dT%H:%M:%SZ")
+    except (TypeError, ValueError):
+        return False
+    return True
+
+
+ROOT_TYPES = {"schema_version": lambda v: _is_int(v) and v == 1, "generated_at": _is_utc_time,
+              "ttl_seconds": lambda v: _is_int(v) and v > 0,
+              # containers are checked field by field below
+              "app_update": None, "voltra_sources": None, "alternative_overrides": None,
+              "stream_rules": None}
+APP_UPDATE_TYPES = {"version_code": _is_int, "version_name": _is_str, "min_version_code": _is_int,
+                    "force": _is_bool, "apk_url": _is_str, "apk_sha256": _is_str, "changelog": _is_str}
+ITEM_TYPES = {
+    "voltra_sources": {"id": _is_int, "name": _is_str, "origin": _is_str, "api_url": _is_str,
+                       "enabled": _is_bool, "healthy": _is_bool, "headers": _is_str_dict,
+                       "referer": _is_str, "display_order": _is_int, "event_count": _is_int,
+                       "reason": _is_str},
+    "alternative_overrides": {"id": _is_int, "name": _is_str, "enabled": _is_bool, "healthy": _is_bool,
+                              "api_url": _is_str, "base_url": _is_str, "startup_urls": _is_str_list,
+                              "backup_apis": _is_str_list, "event_count": _is_int, "reason": _is_str},
 }
-STREAM_RULE_FIELDS = {"preferred_hosts", "deprioritized_hosts", "blocked_hosts"}
+STREAM_RULE_TYPES = dict.fromkeys(("preferred_hosts", "deprioritized_hosts", "blocked_hosts"), _is_str_list)
 
 
 class FetchError(Exception):
@@ -689,40 +723,27 @@ def sensitive_values(node, inside=False):
         yield from re.findall(r"[?&]key=([^&#\s]+)", node)
 
 
-def check_fields(node, allowed, level):
+def check_fields(node, types, level):
     if not isinstance(node, dict):
         raise ValueError("%s must be an object" % level)
-    for name in node:
-        if name not in allowed:
+    for name, value in node.items():
+        if name not in types:
             raise ValueError("unknown field in %s: %s" % (level, name))
-
-
-def string_list(value):
-    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+        if types[name] and not types[name](value):
+            raise ValueError("wrong type in %s: %s" % (level, name))
 
 
 def check_allowlist(manifest):
-    check_fields(manifest, ROOT_FIELDS, "root")
-    if "app_update" in manifest:
-        update = manifest["app_update"]
-        check_fields(update, APP_UPDATE_TYPES, "app_update")
-        for name, value in update.items():
-            kind = APP_UPDATE_TYPES[name]
-            # bool is a subclass of int, so it is rejected explicitly for numbers
-            if (not isinstance(value, kind) or isinstance(value, bool) and kind is int
-                    or isinstance(value, list) and not string_list(value)):
-                raise ValueError("wrong type in app_update: %s" % name)
-    for level, allowed in ITEM_FIELDS.items():
+    check_fields(manifest, ROOT_TYPES, "root")
+    for level, types in (("app_update", APP_UPDATE_TYPES), ("stream_rules", STREAM_RULE_TYPES)):
+        if level in manifest:
+            check_fields(manifest[level], types, level)
+    for level, types in ITEM_TYPES.items():
         if level in manifest:
             if not isinstance(manifest[level], list):
                 raise ValueError("%s must be a list" % level)
             for item in manifest[level]:
-                check_fields(item, allowed, level)
-    if "stream_rules" in manifest:
-        check_fields(manifest["stream_rules"], STREAM_RULE_FIELDS, "stream_rules")
-        for name, value in manifest["stream_rules"].items():
-            if not string_list(value):
-                raise ValueError("wrong type in stream_rules: %s" % name)
+                check_fields(item, types, level)
 
 
 def validate_manifest_safe(manifest, probe_config=None, extra_secrets=()):

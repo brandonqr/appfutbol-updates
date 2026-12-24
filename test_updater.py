@@ -212,7 +212,6 @@ class AllowlistTest(unittest.TestCase):
 
     def test_valid_manifest_accepted(self):
         um.validate_manifest_safe(self.VALID)
-        um.validate_manifest_safe(dict(self.VALID, app_update=dict(um.APP_UPDATE, changelog=["a", "b"])))
 
     def test_unknown_field_at_every_level(self):
         for level, pick in (("root", lambda m: m),
@@ -232,6 +231,33 @@ class AllowlistTest(unittest.TestCase):
                                      ("stream_rules", "preferred_hosts", [1])):
             with self.subTest(name=name, value=value):
                 self.reject(lambda m: m[section].update({name: value}))
+
+    def test_wrong_item_field_types(self):
+        for section, name, value in (
+                ("alternative_overrides", "base_url", {"audit_unknown_field": "synthetic"}),
+                ("alternative_overrides", "startup_urls", [{"nested": "bad"}]),
+                ("alternative_overrides", "backup_apis", [["https://x"]]),
+                ("alternative_overrides", "id", True),
+                ("alternative_overrides", "event_count", "3"),
+                ("alternative_overrides", "healthy", 1),
+                ("voltra_sources", "headers", {"Referer": {"nested": "bad"}}),
+                ("voltra_sources", "headers", {1: "x"}),
+                ("voltra_sources", "headers", []),
+                ("voltra_sources", "api_url", ["https://x"]),
+                ("voltra_sources", "enabled", "true"),
+                ("voltra_sources", "display_order", False),
+                ("app_update", "changelog", ["a"])):
+            with self.subTest(name=name, value=value):
+                message = self.reject(lambda m: m[section][0].update({name: value}) if section != "app_update"
+                                      else m[section].update({name: value}))
+                self.assertIn("wrong type in %s: %s" % (section, name), message)
+
+    def test_wrong_root_values(self):
+        for name, value in (("schema_version", True), ("schema_version", 2), ("ttl_seconds", 0),
+                            ("ttl_seconds", True), ("generated_at", ""), ("generated_at", "yesterday"),
+                            ("generated_at", {"nested": "bad"})):
+            with self.subTest(name=name, value=value):
+                self.reject(lambda m: m.update({name: value}))
 
     def test_wrong_container_types(self):
         for name, value in (("app_update", []), ("stream_rules", []), ("voltra_sources", {}),

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T12:14:58Z",
+  "generated_at": "2026-12-24T12:22:03Z",
   "ttl_seconds": 43200,
   "app_update": {
     "version_code": 324,
@@ -101,7 +101,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://luckdbsmsssm.site/",
-      "event_count": 84
+      "event_count": 83
     },
     {
       "id": 102,
@@ -109,7 +109,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://hellobansnsnbu1.xyz/",
-      "event_count": 84
+      "event_count": 83
     },
     {
       "id": 103,
@@ -130,7 +130,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://admin.dsfigosdhgfvsshed.xyz/app-data/",
-      "event_count": 37
+      "event_count": 36
     },
     {
       "id": 105,
@@ -191,16 +191,13 @@
     "preferred_hosts": [
       "drk6xq0vhn.gpcdn.net",
       "26hrwgorfcmh.windows-devs.top",
-      "103.16.24.4",
       "swapnofilx.duckdns.org",
       "file.genoads.com",
       "fastly.live.brightcove.com",
       "tflix.vip",
-      "103.209.196.22",
-      "tvsen5.aynaott.com",
       "193.47.62.55",
-      "live.msnetworks.net",
-      "193.47.62.41"
+      "103.16.24.4",
+      "live.msnetworks.net"
     ],
     "deprioritized_hosts": [
       "jcevents.hotstar.com",

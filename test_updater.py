@@ -185,7 +185,7 @@ class GuardTest(unittest.TestCase):
         for value in ("SENSITIVE-KEY-0001", "SENSITIVE-LORA-002", "SENSITIVE-API-KEY3", "SENSITIVE-CODEC-04"):
             with self.assertRaises(ValueError, msg=value):
                 um.validate_manifest_safe({"reason": "x-" + value}, self.PROBE)
-        um.validate_manifest_safe({"reason": "ok"}, self.PROBE)
+        um.validate_manifest_safe({"schema_version": 1}, self.PROBE)
 
     def test_leak_is_not_written(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -193,6 +193,51 @@ class GuardTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 um.write_manifest(path, {"x": "SENSITIVE-KEY-0001"}, self.PROBE)
             self.assertEqual(os.listdir(tmp), [])
+
+
+class AllowlistTest(unittest.TestCase):
+    VALID = {"schema_version": 1, "generated_at": "2027-01-15T08:00:00Z", "ttl_seconds": 43200,
+             "app_update": dict(um.APP_UPDATE),
+             "voltra_sources": [{"id": 1, "name": "S", "headers": {}}],
+             "alternative_overrides": [{"id": 101, "name": "G", "backup_apis": []}],
+             "stream_rules": {"preferred_hosts": ["a.example"], "deprioritized_hosts": [],
+                              "blocked_hosts": ["no.link"]}}
+
+    def reject(self, mutate):
+        manifest = json.loads(json.dumps(self.VALID))
+        mutate(manifest)
+        with self.assertRaises(ValueError) as caught:
+            um.validate_manifest_safe(manifest)
+        return str(caught.exception)
+
+    def test_valid_manifest_accepted(self):
+        um.validate_manifest_safe(self.VALID)
+        um.validate_manifest_safe(dict(self.VALID, app_update=dict(um.APP_UPDATE, changelog=["a", "b"])))
+
+    def test_unknown_field_at_every_level(self):
+        for level, pick in (("root", lambda m: m),
+                            ("app_update", lambda m: m["app_update"]),
+                            ("voltra_sources", lambda m: m["voltra_sources"][0]),
+                            ("alternative_overrides", lambda m: m["alternative_overrides"][0]),
+                            ("stream_rules", lambda m: m["stream_rules"])):
+            with self.subTest(level):
+                message = self.reject(lambda m: pick(m).update(extra="x"))
+                self.assertIn("unknown field", message)
+                self.assertIn(level, message)
+
+    def test_wrong_value_types(self):
+        for section, name, value in (("app_update", "version_code", "325"), ("app_update", "version_code", True),
+                                     ("app_update", "force", "false"), ("app_update", "apk_url", None),
+                                     ("app_update", "changelog", [1]), ("stream_rules", "blocked_hosts", "no.link"),
+                                     ("stream_rules", "preferred_hosts", [1])):
+            with self.subTest(name=name, value=value):
+                self.reject(lambda m: m[section].update({name: value}))
+
+    def test_wrong_container_types(self):
+        for name, value in (("app_update", []), ("stream_rules", []), ("voltra_sources", {}),
+                            ("alternative_overrides", ["x"])):
+            with self.subTest(name):
+                self.reject(lambda m: m.update({name: value}))
 
 
 class CliTest(unittest.TestCase):
@@ -226,6 +271,19 @@ class CliTest(unittest.TestCase):
                           m["app_update"]["min_version_code"]), ("custom", 325, 324))
         self.assertEqual(m["alternative_overrides"][0]["event_count"], 1)
         self.assertNotIn(KEY, json.dumps(m))
+
+    def test_previous_app_update_is_projected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            _, out = self.run_main(tmp, self.ROUTES)
+            with open(out) as f:
+                m = json.load(f)
+            m["app_update"]["stray"] = "x"
+            with open(out, "w") as f:
+                json.dump(m, f)
+            code, _ = self.run_main(tmp, self.ROUTES)
+            self.assertEqual(code, 0)
+            with open(out) as f:
+                self.assertEqual(set(json.load(f)["app_update"]), set(um.APP_UPDATE))
 
     def test_blackout_keeps_previous_manifest(self):
         with tempfile.TemporaryDirectory() as tmp:

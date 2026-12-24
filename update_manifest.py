@@ -61,6 +61,19 @@ FORBIDDEN_FIELDS = {"key", "iv", "wrapped_iv", "native_key", "native_iv", "nativ
 FORBIDDEN_PATTERNS = ("AIza", "firebaseremoteconfig", "?key=", "ghp_", "github_pat_")
 SENSITIVE_FIELDS = FORBIDDEN_FIELDS | {"codec", "getdata_token"}
 
+# Frozen public contract: nothing outside these names is ever published.
+ROOT_FIELDS = {"schema_version", "generated_at", "ttl_seconds", "app_update", "voltra_sources",
+               "alternative_overrides", "stream_rules"}
+APP_UPDATE_TYPES = {"version_code": int, "version_name": str, "min_version_code": int, "force": bool,
+                    "apk_url": str, "apk_sha256": str, "changelog": (str, list)}
+ITEM_FIELDS = {
+    "voltra_sources": {"id", "name", "origin", "api_url", "enabled", "healthy", "headers", "referer",
+                       "display_order", "event_count", "reason"},
+    "alternative_overrides": {"id", "name", "enabled", "healthy", "api_url", "base_url", "startup_urls",
+                              "backup_apis", "event_count", "reason"},
+}
+STREAM_RULE_FIELDS = {"preferred_hosts", "deprioritized_hosts", "blocked_hosts"}
+
 
 class FetchError(Exception):
     """Carries only a reason code, never a URL."""
@@ -676,6 +689,42 @@ def sensitive_values(node, inside=False):
         yield from re.findall(r"[?&]key=([^&#\s]+)", node)
 
 
+def check_fields(node, allowed, level):
+    if not isinstance(node, dict):
+        raise ValueError("%s must be an object" % level)
+    for name in node:
+        if name not in allowed:
+            raise ValueError("unknown field in %s: %s" % (level, name))
+
+
+def string_list(value):
+    return isinstance(value, list) and all(isinstance(item, str) for item in value)
+
+
+def check_allowlist(manifest):
+    check_fields(manifest, ROOT_FIELDS, "root")
+    if "app_update" in manifest:
+        update = manifest["app_update"]
+        check_fields(update, APP_UPDATE_TYPES, "app_update")
+        for name, value in update.items():
+            kind = APP_UPDATE_TYPES[name]
+            # bool is a subclass of int, so it is rejected explicitly for numbers
+            if (not isinstance(value, kind) or isinstance(value, bool) and kind is int
+                    or isinstance(value, list) and not string_list(value)):
+                raise ValueError("wrong type in app_update: %s" % name)
+    for level, allowed in ITEM_FIELDS.items():
+        if level in manifest:
+            if not isinstance(manifest[level], list):
+                raise ValueError("%s must be a list" % level)
+            for item in manifest[level]:
+                check_fields(item, allowed, level)
+    if "stream_rules" in manifest:
+        check_fields(manifest["stream_rules"], STREAM_RULE_FIELDS, "stream_rules")
+        for name, value in manifest["stream_rules"].items():
+            if not string_list(value):
+                raise ValueError("wrong type in stream_rules: %s" % name)
+
+
 def validate_manifest_safe(manifest, probe_config=None, extra_secrets=()):
     """Raise ValueError (without echoing the secret) if anything private would be published."""
     def walk(node):
@@ -696,6 +745,7 @@ def validate_manifest_safe(manifest, probe_config=None, extra_secrets=()):
     for value in [*sensitive_values(probe_config), *extra_secrets]:
         if len(value) >= 8 and (value in text or json.dumps(value)[1:-1] in text):
             raise ValueError("a private probe config value would be published")
+    check_allowlist(manifest)
 
 
 def check_schema(manifest):
@@ -792,7 +842,8 @@ def build(args, probe_config, previous):
     if previous and not args.allow_empty and not any(r.responded for r in results):
         raise RuntimeError("no alternative provider answered; previous manifest kept")
 
-    app_update = dict(previous["app_update"] if previous else APP_UPDATE)
+    app_update = {name: value for name, value in (previous["app_update"] if previous else APP_UPDATE).items()
+                  if name in APP_UPDATE_TYPES}
     app_update.update({name: getattr(args, name) for name in APP_UPDATE
                        if getattr(args, name) is not None})
     manifest = {

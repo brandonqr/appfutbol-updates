@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T11:47:51Z",
+  "generated_at": "2026-12-24T11:51:12Z",
   "ttl_seconds": 43200,
   "app_update": {
     "version_code": 324,
@@ -23,7 +23,7 @@
       "referer": "https://streamed.pk/",
       "display_order": 1,
       "event_count": 0,
-      "reason": "network_or_isp_blocked"
+      "reason": "invalid_response"
     },
     {
       "id": 2,
@@ -78,7 +78,7 @@
       "referer": "https://hoofoot.ru/",
       "display_order": 5,
       "event_count": 0,
-      "reason": "network_or_isp_blocked"
+      "reason": "invalid_response"
     },
     {
       "id": 6,
@@ -165,8 +165,8 @@
       "name": "PLAYFy",
       "enabled": true,
       "healthy": true,
-      "base_url": "https://easycookrecipe.online/",
-      "api_url": "https://easycookrecipe.online/",
+      "base_url": "https://easypdfmaker.online/",
+      "api_url": "https://easypdfmaker.online/",
       "event_count": 45
     },
     {
@@ -174,7 +174,7 @@
       "name": "SportzX",
       "enabled": false,
       "healthy": false,
-      "api_url": "https://eu.dotstream.uk/",
+      "api_url": "https://us.bandspx.com/",
       "event_count": 0,
       "reason": "v4_cipher_unsupported"
     },
@@ -193,8 +193,8 @@
       "file.genoads.com",
       "fastly.live.brightcove.com",
       "tflix.vip",
-      "tvsen5.aynaott.com",
       "103.209.196.22",
+      "tvsen5.aynaott.com",
       "193.47.62.55",
       "swapnofilx.duckdns.org",
       "103.16.24.4",
@@ -206,8 +206,8 @@
       "livetv.hotstar.com",
       "seriealeague.akamaized.net",
       "navidrome.fromthyheart.site",
-      "spchx.bondsplive.site",
       "bl.rutube.ru",
+      "spchx.bondsplive.site",
       "in-mc-vod.fancode.com",
       "tencent-cdn.tapmad.com",
       "amssandbrix.sandbrix.live",

@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+*.tmp
+# Private probe config: never commit
+*probe*.json
+sports-sources.json
+.env*

@@ -1,0 +1,225 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-24T11:47:51Z",
+  "ttl_seconds": 43200,
+  "app_update": {
+    "version_code": 324,
+    "version_name": "3.1.0",
+    "min_version_code": 324,
+    "force": false,
+    "apk_url": "",
+    "apk_sha256": "",
+    "changelog": "Actualizador propio diario, enlaces reparados (PlayZ, TFlix y dominios actualizados) y priorización de señales activas."
+  },
+  "voltra_sources": [
+    {
+      "id": 1,
+      "name": "Streamed",
+      "origin": "https://streamed.pk",
+      "api_url": "https://streamed.pk",
+      "enabled": false,
+      "healthy": false,
+      "headers": {},
+      "referer": "https://streamed.pk/",
+      "display_order": 1,
+      "event_count": 0,
+      "reason": "network_or_isp_blocked"
+    },
+    {
+      "id": 2,
+      "name": "PPV",
+      "origin": "https://embedindia.st",
+      "api_url": "https://api.ppv.st/api",
+      "enabled": true,
+      "healthy": true,
+      "headers": {},
+      "referer": "https://embedindia.st/",
+      "display_order": 2,
+      "event_count": 64,
+      "reason": ""
+    },
+    {
+      "id": 3,
+      "name": "StreamFree",
+      "origin": "https://streamfree.top",
+      "api_url": "https://streamfree.top/api",
+      "enabled": true,
+      "healthy": true,
+      "headers": {},
+      "referer": "https://streamfree.top/",
+      "display_order": 3,
+      "event_count": 6,
+      "reason": ""
+    },
+    {
+      "id": 4,
+      "name": "Tim Streams",
+      "origin": "https://cdx-08192.website",
+      "api_url": "https://timstreams.st/api/live-upcoming",
+      "enabled": false,
+      "healthy": false,
+      "headers": {
+        "Referer": "https://cdx-08192.website/",
+        "Origin": "https://cdx-08192.website"
+      },
+      "referer": "https://cdx-08192.website/",
+      "display_order": 4,
+      "event_count": 0,
+      "reason": "network_or_isp_blocked"
+    },
+    {
+      "id": 5,
+      "name": "Hoofoot",
+      "origin": "https://hoofoot.ru",
+      "api_url": "https://hoofoot.ru/api/events",
+      "enabled": false,
+      "healthy": false,
+      "headers": {},
+      "referer": "https://hoofoot.ru/",
+      "display_order": 5,
+      "event_count": 0,
+      "reason": "network_or_isp_blocked"
+    },
+    {
+      "id": 6,
+      "name": "Fawa News",
+      "origin": "https://fawanews.news",
+      "api_url": "https://fawanews.news/matches.php",
+      "enabled": false,
+      "healthy": false,
+      "headers": {},
+      "referer": "https://fawanews.news/",
+      "display_order": 6,
+      "event_count": 0,
+      "reason": "http_403"
+    }
+  ],
+  "alternative_overrides": [
+    {
+      "id": 101,
+      "name": "GeeSports",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://luckdbsmsssm.site/",
+      "event_count": 84
+    },
+    {
+      "id": 102,
+      "name": "AK47Sports",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://hellobansnsnbu1.xyz/",
+      "event_count": 84
+    },
+    {
+      "id": 103,
+      "name": "PlayZ TV",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://adsaddaa.shop/",
+      "backup_apis": [
+        "https://new-heylookme.shop/",
+        "https://heylookme.shop/",
+        "https://image28228.shop/"
+      ],
+      "event_count": 59
+    },
+    {
+      "id": 104,
+      "name": "TFlix Deportes",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://admin.dsfigosdhgfvsshed.xyz/app-data/",
+      "event_count": 34
+    },
+    {
+      "id": 105,
+      "name": "LivXow",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://sueugeuisjetegejeid.shop/",
+      "event_count": 15
+    },
+    {
+      "id": 106,
+      "name": "SK Tech",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://dk05.pages.dev/",
+      "event_count": 2
+    },
+    {
+      "id": 107,
+      "name": "Cricfy",
+      "enabled": true,
+      "healthy": true,
+      "startup_urls": [
+        "https://s1.crickfy.click/c/7.1/c2-sw.json",
+        "https://s1.crickfy.xyz/c/7.1/c2-sw.json"
+      ],
+      "api_url": "https://rtsplays.com/data/",
+      "event_count": 50
+    },
+    {
+      "id": 108,
+      "name": "PLAYFy",
+      "enabled": true,
+      "healthy": true,
+      "base_url": "https://easycookrecipe.online/",
+      "api_url": "https://easycookrecipe.online/",
+      "event_count": 45
+    },
+    {
+      "id": 109,
+      "name": "SportzX",
+      "enabled": false,
+      "healthy": false,
+      "api_url": "https://eu.dotstream.uk/",
+      "event_count": 0,
+      "reason": "v4_cipher_unsupported"
+    },
+    {
+      "id": 110,
+      "name": "Sportzfy",
+      "enabled": true,
+      "healthy": true,
+      "api_url": "https://gbplayer.cc/data/",
+      "event_count": 41
+    }
+  ],
+  "stream_rules": {
+    "preferred_hosts": [
+      "drk6xq0vhn.gpcdn.net",
+      "file.genoads.com",
+      "fastly.live.brightcove.com",
+      "tflix.vip",
+      "tvsen5.aynaott.com",
+      "103.209.196.22",
+      "193.47.62.55",
+      "swapnofilx.duckdns.org",
+      "103.16.24.4",
+      "live.msnetworks.net",
+      "193.47.62.41"
+    ],
+    "deprioritized_hosts": [
+      "jcevents.hotstar.com",
+      "livetv.hotstar.com",
+      "seriealeague.akamaized.net",
+      "navidrome.fromthyheart.site",
+      "spchx.bondsplive.site",
+      "bl.rutube.ru",
+      "in-mc-vod.fancode.com",
+      "tencent-cdn.tapmad.com",
+      "amssandbrix.sandbrix.live",
+      "chatgpt.hereisman.net",
+      "tedesco.formaturamaxi.com.br",
+      "193.47.62.44",
+      "26hrwgorfcmh.windows-devs.top"
+    ],
+    "blocked_hosts": [
+      "no.link",
+      "error.com",
+      "error_pro.com"
+    ]
+  }
+}

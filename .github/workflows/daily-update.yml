@@ -1,0 +1,37 @@
+name: daily-update
+
+on:
+  schedule: [{ cron: '0 6 * * *' }]
+  workflow_dispatch: {}
+
+permissions: { contents: write }
+
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test
+        run: python3 -m unittest discover -s . -p 'test_*.py' -v
+      - name: Probe providers
+        env:
+          PROVIDER_PROBE_CONFIG_JSON: ${{ secrets.PROVIDER_PROBE_CONFIG_JSON }}
+        run: python3 update_manifest.py --output manifest.json
+      - name: Validate
+        env:
+          PROVIDER_PROBE_CONFIG_JSON: ${{ secrets.PROVIDER_PROBE_CONFIG_JSON }}
+        run: python3 update_manifest.py --validate-only manifest.json
+      - name: Publish
+        run: |
+          if [ -n "$(git status --porcelain -- manifest.json)" ]; then
+            git config user.name 'github-actions[bot]'
+            git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+            git add manifest.json
+            git commit -m 'Daily manifest update'
+            git push
+          fi

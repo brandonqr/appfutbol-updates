@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-24T11:51:12Z",
+  "generated_at": "2026-12-24T12:14:58Z",
   "ttl_seconds": 43200,
   "app_update": {
     "version_code": 324,
@@ -48,7 +48,7 @@
       "headers": {},
       "referer": "https://streamfree.top/",
       "display_order": 3,
-      "event_count": 6,
+      "event_count": 7,
       "reason": ""
     },
     {
@@ -130,7 +130,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://admin.dsfigosdhgfvsshed.xyz/app-data/",
-      "event_count": 34
+      "event_count": 37
     },
     {
       "id": 105,
@@ -167,7 +167,7 @@
       "healthy": true,
       "base_url": "https://easypdfmaker.online/",
       "api_url": "https://easypdfmaker.online/",
-      "event_count": 45
+      "event_count": 47
     },
     {
       "id": 109,
@@ -190,14 +190,15 @@
   "stream_rules": {
     "preferred_hosts": [
       "drk6xq0vhn.gpcdn.net",
+      "26hrwgorfcmh.windows-devs.top",
+      "103.16.24.4",
+      "swapnofilx.duckdns.org",
       "file.genoads.com",
       "fastly.live.brightcove.com",
       "tflix.vip",
       "103.209.196.22",
       "tvsen5.aynaott.com",
       "193.47.62.55",
-      "swapnofilx.duckdns.org",
-      "103.16.24.4",
       "live.msnetworks.net",
       "193.47.62.41"
     ],
@@ -205,16 +206,14 @@
       "jcevents.hotstar.com",
       "livetv.hotstar.com",
       "seriealeague.akamaized.net",
-      "navidrome.fromthyheart.site",
+      "chatgpt.hereisman.net",
       "bl.rutube.ru",
       "spchx.bondsplive.site",
       "in-mc-vod.fancode.com",
       "tencent-cdn.tapmad.com",
       "amssandbrix.sandbrix.live",
-      "chatgpt.hereisman.net",
-      "tedesco.formaturamaxi.com.br",
       "193.47.62.44",
-      "26hrwgorfcmh.windows-devs.top"
+      "navidrome.fromthyheart.site"
     ],
     "blocked_hosts": [
       "no.link",

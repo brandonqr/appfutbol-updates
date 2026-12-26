@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-25T12:58:01Z",
+  "generated_at": "2026-12-26T12:19:37Z",
   "ttl_seconds": 43200,
   "app_update": {
     "version_code": 324,
@@ -35,7 +35,7 @@
       "headers": {},
       "referer": "https://embedindia.st/",
       "display_order": 2,
-      "event_count": 70,
+      "event_count": 84,
       "reason": ""
     },
     {
@@ -48,7 +48,7 @@
       "headers": {},
       "referer": "https://streamfree.top/",
       "display_order": 3,
-      "event_count": 10,
+      "event_count": 41,
       "reason": ""
     },
     {
@@ -101,7 +101,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://new-hd.pages.dev/",
-      "event_count": 85
+      "event_count": 89
     },
     {
       "id": 102,
@@ -109,7 +109,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://hellobansnsnbu1.xyz/",
-      "event_count": 84
+      "event_count": 89
     },
     {
       "id": 103,
@@ -122,7 +122,7 @@
         "https://heylookme.shop/",
         "https://image28228.shop/"
       ],
-      "event_count": 69
+      "event_count": 62
     },
     {
       "id": 104,
@@ -130,15 +130,15 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://admin.dsfigosdhgfvsshed.xyz/app-data/",
-      "event_count": 35
+      "event_count": 31
     },
     {
       "id": 105,
       "name": "LivXow",
       "enabled": true,
       "healthy": true,
-      "api_url": "https://sueugeuisjetegejeid.shop/",
-      "event_count": 56
+      "api_url": "https://appsdtwntytwo.shop/",
+      "event_count": 45
     },
     {
       "id": 106,
@@ -146,7 +146,7 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://dk05.pages.dev/",
-      "event_count": 8
+      "event_count": 29
     },
     {
       "id": 107,
@@ -158,7 +158,7 @@
         "https://s1.crickfy.xyz/c/7.1/c2-sw.json"
       ],
       "api_url": "https://rtsplays.com/data/",
-      "event_count": 47
+      "event_count": 40
     },
     {
       "id": 108,
@@ -167,7 +167,7 @@
       "healthy": true,
       "base_url": "https://easypdfmaker.online/",
       "api_url": "https://easypdfmaker.online/",
-      "event_count": 46
+      "event_count": 49
     },
     {
       "id": 109,
@@ -184,35 +184,33 @@
       "enabled": true,
       "healthy": true,
       "api_url": "https://gbplayer.cc/data/",
-      "event_count": 46
+      "event_count": 44
     }
   ],
   "stream_rules": {
     "preferred_hosts": [
-      "drk6xq0vhn.gpcdn.net",
       "26hrwgorfcmh.windows-devs.top",
       "103.16.24.4",
-      "tflix.vip",
-      "tvsen5.aynaott.com",
       "swapnofilx.duckdns.org",
-      "live1080.nyxelledgepipeline.com",
-      "live.msnetworks.net",
-      "file.genoads.com"
+      "file.genoads.com",
+      "fastly.live.brightcove.com",
+      "103.209.196.22",
+      "bl.rutube.ru",
+      "drk6xq0vhn.gpcdn.net",
+      "tflix.vip",
+      "live.msnetworks.net"
     ],
     "deprioritized_hosts": [
-      "bl.rutube.ru",
       "jcevents.hotstar.com",
       "livetv.hotstar.com",
       "seriealeague.akamaized.net",
+      "navidrome.fromthyheart.site",
       "amssandbrix.sandbrix.live",
       "chatgpt.hereisman.net",
-      "fastly.live.brightcove.com",
-      "in-mc-vod.fancode.com",
-      "tencent-cdn.tapmad.com",
       "spchx.bondsplive.site",
-      "193.47.62.44",
-      "navidrome.fromthyheart.site",
-      "jellyfin.fromthyheart.site"
+      "tencent-cdn.tapmad.com",
+      "in-mc-vod.fancode.com",
+      "193.47.62.44"
     ],
     "blocked_hosts": [
       "no.link",
